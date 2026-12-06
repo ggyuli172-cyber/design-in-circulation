@@ -1,0 +1,58 @@
+# GitHub Pages 자동 배포
+# main 브랜치에 변경이 올라올 때마다 사이트를 다시 빌드해서 배포합니다.
+# 데이터 모드·API 주소는 저장소의 .env.production 파일에서 바꿉니다.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 처음 한 번: 업로드된 소스 압축 파일(bootstrap.txz)을 풀어 저장소에 커밋
+      - name: Unpack uploaded source (first run only)
+        run: |
+          if [ -f bootstrap.txz ]; then
+            tar xJf bootstrap.txz
+            git rm -q bootstrap.txz
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Unpack portfolio source"
+            git push
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
