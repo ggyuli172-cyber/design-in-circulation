@@ -14,24 +14,24 @@ export const sampleProfile: Profile = {
   heroIntro:
     'A student portfolio that keeps visual experiments in rotation — branding, editorial, motion and more, filed like records on a personal shelf.',
   major: '시각디자인 전공',
-  portrait: { src: samplePortrait(), alt: '프로필 이미지 자리 표시 일러스트' },
-  bio: '[임시 문구] 이미지와 글자가 함께 만들어 내는 리듬에 관심이 많은 시각디자인 전공생입니다. 하나의 작업을 한 장의 음반처럼, 처음 듣는 사람도 끝까지 따라갈 수 있는 흐름으로 설계하려고 합니다.',
-  values:
-    '[임시 문구] 좋은 디자인은 오래 머물게 만드는 디자인이라고 생각합니다. 첫인상의 강도보다, 다시 꺼내 보고 싶어지는 밀도를 더 중요하게 여깁니다.',
-  interests: ['Editorial Design', 'Type Specimen', 'Packaging', 'Motion Graphics', 'Archive & Collection'],
+  portrait: { src: samplePortrait(), alt: '프로필 일러스트' },
+  bio: '작업은 한 번 만들고 끝나는 게 아니라고 생각합니다. 서랍에 넣어 둔 스케치를 몇 달 뒤에 다시 꺼내 고치다 보면, 그게 또 다음 작업의 시작이 되곤 하거든요. 좋아하는 음반을 닳도록 다시 틀고 친구에게 빌려주듯, 제 작업도 계속 꺼내 보고 돌려 보는 것이었으면 합니다.',
+  values: '첫 인상의 강도만큼이나 다시 꺼내보고 싶어지는 밀도를 중요하게 생각합니다.',
+  interests: ['Illustration', 'Comics', 'CIP', 'Editorial Design', 'Motion Graphics', 'Archive & Collection'],
   skills: ['Brand Identity', 'Editorial Layout', 'Typography', 'Illustration', 'Motion Graphics', 'UI Design'],
-  tools: ['Adobe Illustrator', 'Adobe Photoshop', 'Adobe InDesign', 'After Effects', 'Figma', 'Blender'],
+  tools: ['Adobe Illustrator', 'Adobe Photoshop', 'Adobe InDesign', 'After Effects', 'Figma', 'Clip Studio'],
   // 학력·경력·수상은 임의로 만들지 않았습니다. 비어 있으면 화면에서 자동으로 숨겨집니다.
   education: [],
   experience: [],
   awards: [],
-  email: 'hello@example.com',
+  email: 'qkaurrus@gachon.ac.kr',
   resumeUrl: '',
   links: [
-    { label: 'Instagram', url: 'https://www.instagram.com/' },
-    { label: 'Behance', url: 'https://www.behance.net/' },
+    { label: 'Instagram', url: 'https://www.instagram.com/qkrusaur/' },
+    { label: 'Behance', url: 'https://www.behance.net/a3237927/projects' },
   ],
   location: 'Seoul, KR',
+  portraitDate: '2026-12-19',
   isSample: true,
 };
 
@@ -125,10 +125,10 @@ const seeds: Seed[] = [
   },
 ];
 
-const P = '[임시 문구] ';
+const P = '';
 
 const workProjects: Project[] = seeds.map((s, i) => {
-  const alt = (what: string) => `${s.title} — ${what} (샘플 이미지)`;
+  const alt = (what: string) => `${s.title} — ${what}`;
   const bg = i % 2 ? '#24221f' : '#2b2724';
   return {
     ...s,
@@ -188,9 +188,9 @@ const archiveProjects: Project[] = archiveSeeds.map(([title, cat, year, w, h], i
     color: '#E45C28',
     year,
     tools: [],
-    summary: '[임시] 아카이브 샘플 작업',
-    cover: { src, alt: `${title} (샘플 이미지)`, width: w, height: h },
-    mainImage: { src, alt: `${title} (샘플 이미지)`, width: w, height: h },
+    summary: '',
+    cover: { src, alt: `${title}`, width: w, height: h },
+    mainImage: { src, alt: `${title}`, width: w, height: h },
     processImages: [],
     finalImages: [],
     links: [],

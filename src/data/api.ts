@@ -44,6 +44,17 @@ const image = (v: unknown, alt?: string): ImageAsset | undefined => {
 const images = (v: unknown, alt: string): ImageAsset[] =>
   (Array.isArray(v) ? v : list(v)).map((x, i) => image(x, `${alt} ${i + 1}`)).filter(Boolean) as ImageAsset[];
 
+/** 시트가 날짜를 Date 값으로 바꿔 보내도 YYYY-MM-DD 로 맞춥니다 */
+const isoDate = (v: unknown): string | undefined => {
+  const s = str(v);
+  if (!s) return undefined;
+  if (/^\d{4}[-.]\d{1,2}[-.]\d{1,2}/.test(s)) return s.replace(/\./g, '-');
+  const d = new Date(s);
+  if (isNaN(d.getTime())) return s;
+  const z = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
+};
+
 const links = (v: unknown): ProjectLink[] => {
   if (Array.isArray(v)) {
     return v
@@ -167,6 +178,7 @@ export function normalizeProfile(o: Raw | undefined): Profile {
     resumeUrl: str(p.resumeUrl),
     links: links(p.links),
     location: str(p.location),
+    portraitDate: isoDate(p.portraitDate),
   };
 }
 

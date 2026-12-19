@@ -41,13 +41,14 @@ export default function About() {
         <figure className="about__portrait">
           <SmartImage image={p.portrait} eager label={p.name} alt={p.portrait?.alt ?? `${p.name} 프로필`} />
           <figcaption className="mono">
-            PORTRAIT{p.location ? ` — ${p.location.toUpperCase()}` : ''}
+            PORTRAIT
+            {p.portraitDate ? ` — ${p.portraitDate.slice(0, 10).replace(/-/g, '.')}` : p.location ? ` — ${p.location.toUpperCase()}` : ''}
           </figcaption>
         </figure>
 
         <div className="about__head">
           <p className="eyebrow">THE ARTIST · INSIDE SLEEVE</p>
-          <h1 className="about__name display">
+          <h1 className="about__name display sr-only">
             {p.name.split(' ').map((w, i) => (i === 0 ? <span key={i}>{w} </span> : <em key={i}>{w} </em>))}
           </h1>
           <p className="about__sub">

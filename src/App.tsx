@@ -4,6 +4,7 @@ import { ROUTER_MODE } from './config/site';
 import { DataProvider } from './data/DataProvider';
 import { TransitionProvider } from './components/TransitionLayer';
 import { DataGate, HomeLayout, SiteLayout } from './components/Chrome';
+import { DeskBackground } from './components/DeskBackground';
 import { usePageMeta } from './lib/hooks';
 import Home from './pages/Home';
 import Work from './pages/Work';
@@ -42,6 +43,7 @@ export default function App() {
       <Router>
         <TransitionProvider>
           <ScrollManager />
+          <DeskBackground />
           <div className="grain" aria-hidden="true" />
           <Routes>
             <Route element={<HomeLayout />}>

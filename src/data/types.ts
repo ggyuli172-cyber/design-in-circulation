@@ -77,6 +77,8 @@ export interface Profile {
   resumeUrl?: string;
   links: ProjectLink[]; // Instagram, Behance 등
   location?: string;
+  /** 프로필 사진 촬영일 (ABOUT 사진 캡션) */
+  portraitDate?: string;
   isSample?: boolean;
 }
 

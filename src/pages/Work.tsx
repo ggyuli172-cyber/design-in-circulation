@@ -203,7 +203,7 @@ export default function Work() {
           <h1 className="work-hero__title display">
             {titleParts[0]}
             <br />
-            <em>{titleParts[1]}</em> <span className="orbit-word">
+            <span className="title-in">{titleParts[1]}</span> <span className="orbit-word">
               {titleParts.slice(2).join(' ')}
               <svg className="orbit-word__ring" viewBox="0 0 300 120" aria-hidden="true" preserveAspectRatio="none">
                 <ellipse cx="150" cy="60" rx="146" ry="50" transform="rotate(-8 150 60)" fill="none" stroke="var(--accent)" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />

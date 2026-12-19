@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useState, type CSSProperties } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useSiteData } from '../data/DataProvider';
 
@@ -41,7 +41,9 @@ export function Nav() {
   );
 }
 
-export function Vinyl({ color, className = '', spinning = false }: { color: string; className?: string; spinning?: boolean }) {
+export function Vinyl({ color, className = '', spinning = false, img }: { color: string; className?: string; spinning?: boolean; img?: string }) {
+  // img가 있으면 가운데 라벨에 작품 이미지를 원형으로 넣습니다 (ARCHIVE 레코드 부채)
+  const clipId = 'vc' + useId().replace(/[^a-zA-Z0-9]/g, '');
   const grooves = Array.from({ length: 22 }, (_, i) => 96 - i * 2.6);
   return (
     <svg className={`vinyl ${spinning ? 'is-spinning' : ''} ${className}`} viewBox="0 0 200 200" aria-hidden="true">
@@ -65,11 +67,17 @@ export function Vinyl({ color, className = '', spinning = false }: { color: stri
       <circle cx="100" cy="100" r="98.6" fill="none" stroke="#fff" strokeOpacity=".12" strokeWidth=".8" />
       <g className="vinyl__label">
         <circle cx="100" cy="100" r="33" style={{ fill: color, transition: 'fill .6s ease' }} />
+        {img && (
+          <clipPath id={clipId}>
+            <circle cx="100" cy="100" r="33" />
+          </clipPath>
+        )}
+        {img && <image href={img} x="67" y="67" width="66" height="66" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clipId})`} />}
         <circle cx="100" cy="100" r="26" fill="none" stroke="#000" strokeOpacity=".2" />
         <path id="lbl" d="M100 76 a24 24 0 1 1 -0.1 0" fill="none" />
-        <text fontSize="5.4" letterSpacing="1.6" fill="#171615" fillOpacity=".75" fontFamily="Instrument Sans, sans-serif">
+        {!img && <text fontSize="5.4" letterSpacing="1.6" fill="#171615" fillOpacity=".75" fontFamily="Baucher Gothic, Arial Narrow, sans-serif">
           <textPath href="#lbl">DESIGN IN CIRCULATION · SIDE A · 33⅓ RPM ·</textPath>
-        </text>
+        </text>}
       </g>
       <circle cx="100" cy="100" r="2.8" fill="#171615" />
     </svg>
@@ -154,7 +162,7 @@ export function HomeLayout() {
   );
 }
 
-export function SampleBadge({ show }: { show?: boolean }) {
-  if (!show) return null;
-  return <span className="sample-badge">SAMPLE</span>;
+/** 샘플 표시는 화면에 내보내지 않습니다 (데이터의 sample 열은 '샘플 작품 모두 숨기기'에만 사용) */
+export function SampleBadge(_props: { show?: boolean }) {
+  return null;
 }

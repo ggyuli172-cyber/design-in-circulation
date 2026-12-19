@@ -50,6 +50,8 @@ export default function Contact() {
   p.links.forEach((l) => {
     let shown = l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
     if (!shown) shown = l.url;
+    const ig = l.url.match(/instagram\.com\/([^/?#]+)/i);
+    if (ig) shown = ig[1];
     rows.push({ label: l.label, value: shown, href: l.url, external: true });
   });
 
@@ -59,7 +61,7 @@ export default function Contact() {
         <div className="backcover__head">
           <p className="eyebrow">SIDE B — CREDITS & CORRESPONDENCE</p>
           <h1 className="display contact__title">
-            Let’s keep it <em>in circulation.</em>
+            Let's keep it <em>in circulation</em>
           </h1>
           <p className="contact__lede">
             협업, 인턴십, 작업 문의는 아래 연락처로 보내 주세요. <SampleBadge show={p.isSample} />
@@ -111,7 +113,7 @@ export default function Contact() {
         <footer className="backcover__foot">
           <div className="mono">
             <p>℗ © {new Date().getFullYear()} {p.name.toUpperCase()}. ALL WORKS RESERVED.</p>
-            <p>DESIGNED & ARRANGED IN {(p.location ?? 'SEOUL').toUpperCase()}</p>
+            <p>BUILT WITH CLAUDE BY ANTHROPIC</p>
           </div>
           <div className="backcover__code">
             <Barcode seed={p.name + p.siteTitle} />

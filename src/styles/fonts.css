@@ -1,0 +1,59 @@
+/* ─────────────────────────────────────────────
+   웹 폰트 (public/fonts 폴더의 파일)
+   - The Night Watch      : 큰 영문 타이틀
+   - Big Noodle Titling   : 메뉴·라벨·숫자·버튼 (읽어야 하는 작은 글자)
+   - Baucher Gothic URW   : 장식용 (랜섬 노트 조각, 티켓 큰 글씨)
+   - Freesentation EB     : 두꺼운 제목용 (한글 제목·작품명의 한글)
+   - Noto Sans KR         : 본문 (한글·영문)
+   - Noto Serif KR        : 한글 제목·인용
+   한글 폰트는 자주 쓰는 한글 2,350자로 줄여 용량을 낮췄습니다.
+   ───────────────────────────────────────────── */
+@font-face {
+  font-family: 'Night Watch';
+  src: url('/fonts/TheNightWatch.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Baucher Gothic';
+  src: url('/fonts/BaucherGothicURW-Bold.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans KR';
+  src: url('/fonts/NotoSansKR-var.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Serif KR';
+  src: url('/fonts/NotoSerifKR-var.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Big Noodle';
+  src: url('/fonts/BigNoodleTitling.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Big Noodle';
+  src: url('/fonts/BigNoodleTitling-Oblique.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Freesentation';
+  src: url('/fonts/Freesentation-ExtraBold.woff2') format('woff2');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}

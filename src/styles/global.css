@@ -18,9 +18,14 @@
   --border: #423e39;
   --paper: #ece2cf;
 
-  --serif: 'Instrument Serif', 'Pretendard Variable', Pretendard, 'Noto Serif KR', Georgia, serif;
-  --sans: 'Instrument Sans', 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --mono: 'Instrument Sans', 'Pretendard Variable', ui-monospace, monospace;
+  /* 서체 역할 — fonts.css 참고 */
+  --serif: 'Night Watch', 'Freesentation', 'Noto Serif KR', Georgia, serif; /* 큰 영문 타이틀 (한글은 Freesentation) */
+  --label: 'Big Noodle', 'Freesentation', 'Noto Sans KR', 'Arial Narrow', sans-serif; /* 메뉴·라벨·숫자 — 읽는 글자 */
+  --deco: 'Baucher Gothic', 'Big Noodle', sans-serif; /* 장식용 */
+  --heavy: 'Freesentation', 'Noto Sans KR', sans-serif; /* 두꺼운 제목 */
+  --sans: 'Noto Sans KR', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; /* 본문 */
+  --serif-kr: 'Noto Serif KR', 'Nanum Myeongjo', serif; /* 한글 제목·인용 */
+  --mono: var(--label);
 
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
   --ease-io: cubic-bezier(0.7, 0, 0.2, 1);

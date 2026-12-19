@@ -100,6 +100,7 @@ var PROFILE_ROWS = [
   ['resume', '', '이력서 PDF: Drive 파일 ID 또는 URL'],
   ['links', '', '외부 링크 — 한 줄에 하나: Instagram | https://instagram.com/...'],
   ['location', 'Seoul, KR', '활동 지역'],
+  ['portraitDate', '', '프로필 사진 날짜 (예: 2026-12-19) — ABOUT 사진 캡션'],
 ];
 
 /* ───────────── 메뉴 ───────────── */
@@ -520,7 +521,7 @@ function buildSiteData_() {
     heroIntro: p.heroIntro, major: p.major, bio: p.bio, values: p.values,
     interests: p.interests, skills: p.skills, tools: p.tools,
     education: p.education, experience: p.experience, awards: p.awards,
-    email: p.email, links: p.links, location: p.location,
+    email: p.email, links: p.links, location: p.location, portraitDate: p.portraitDate,
     portrait: p.portrait ? (driveIdOf_(p.portrait) ? imageObj_(driveIdOf_(p.portrait), api, p.name + ' 프로필') : { src: p.portrait }) : null,
     resumeUrl: p.resume ? (driveIdOf_(p.resume) ? 'https://drive.google.com/uc?export=download&id=' + driveIdOf_(p.resume) : p.resume) : '',
   };

@@ -15,7 +15,8 @@ const grainDefs = (id = 'g', freq = 0.85) =>
 const grainRect = (w: number, h: number, id = 'g', op = 0.35) =>
   `<rect width="${w}" height="${h}" filter="url(#${id})" opacity="${op}" style="mix-blend-mode:multiply"/>`;
 
-const sampleTag = (x: number, y: number, fill: string) =>
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const sampleTag = (x: number, y: number, fill: string) =>
   `<text x="${x}" y="${y}" font-family="${SANS}" font-size="13" letter-spacing="3" fill="${fill}" opacity=".75">SAMPLE · 임시 이미지</text>`;
 
 // 시드 기반 난수 (매번 같은 그림이 나오도록)
@@ -196,7 +197,7 @@ export function sampleImage(id: string, variant: SampleVariant, w: number, h: nu
     body = `<rect width="${w}" height="${h}" fill="${bg}"/>
       <svg x="0" y="0" width="${w}" height="${h}" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">${inner}</svg>`;
   }
-  return toUri(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${grainDefs()}</defs>${body}${grainRect(w, h, 'g', 0.28)}${sampleTag(24, h - 22, '#F0E6D6')}</svg>`);
+  return toUri(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${grainDefs()}</defs>${body}${grainRect(w, h, 'g', 0.28)}</svg>`);
 }
 
 /* ───────── ARCHIVE용 소품 그래픽 ───────── */
@@ -288,7 +289,6 @@ export function samplePortrait(): string {
     <ellipse cx="300" cy="360" rx="98" ry="122" fill="#171615"/>
     <path d="M196 330 C 196 220, 260 190, 310 192 C 380 195, 410 250, 404 330 C 380 270, 330 250, 280 262 C 240 272, 210 300, 196 330 Z" fill="#0f0e0d"/>
     <circle cx="300" cy="330" r="230" fill="none" stroke="#F0E6D6" stroke-width="1.5" stroke-dasharray="3 7"/>
-    <text x="30" y="60" font-family="${SANS}" font-size="14" letter-spacing="4" fill="#F0E6D6" opacity=".8">PORTRAIT — 프로필 이미지 자리</text>
     ${grainRect(w, h, 'g', 0.35)}</svg>`);
 }
 

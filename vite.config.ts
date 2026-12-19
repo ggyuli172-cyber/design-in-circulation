@@ -6,8 +6,8 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 // `npm run build:preview`  → 하나의 HTML 파일로 묶은 미리보기 빌드 (dist-preview/)
 export default defineConfig(({ mode }) => ({
   base: './',
-  plugins: mode === 'preview' ? [react(), viteSingleFile()] : [react()],
+  plugins: mode === 'preview' || mode === 'standalone' ? [react(), viteSingleFile()] : [react()],
   build: {
-    outDir: mode === 'preview' ? 'dist-preview' : 'dist',
+    outDir: mode === 'preview' ? 'dist-preview' : mode === 'standalone' ? 'dist-standalone' : 'dist',
   },
 }));
