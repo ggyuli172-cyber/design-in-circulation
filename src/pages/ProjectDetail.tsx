@@ -7,25 +7,49 @@ import { Lightbox } from '../components/Lightbox';
 import { SampleBadge, Vinyl } from '../components/Chrome';
 import { pad2, session, usePageMeta } from '../lib/hooks';
 
+/** 퍼가기 코드(<iframe src="…">)를 붙여 넣었으면 src만 꺼냅니다 */
+function cleanUrl(raw: string): string {
+  const t = raw.trim();
+  const m = t.match(/src=["']([^"']+)["']/i);
+  return (m ? m[1] : t).replace(/&amp;/g, '&');
+}
+
 /** YouTube / Vimeo 주소면 임베드 주소로 변환, 아니면 null */
-function toEmbed(url?: string): string | null {
-  if (!url) return null;
+function toEmbed(raw?: string): string | null {
+  if (!raw) return null;
   try {
-    const u = new URL(url);
+    const u = new URL(cleanUrl(raw));
     const host = u.hostname.replace(/^www\./, '');
     if (host === 'youtu.be' && u.pathname.length > 1) return `https://www.youtube-nocookie.com/embed/${u.pathname.slice(1)}`;
-    if (host.endsWith('youtube.com')) {
-      const v = u.searchParams.get('v') || (u.pathname.startsWith('/shorts/') ? u.pathname.split('/')[2] : '');
+    if (host.endsWith('youtube.com') || host.endsWith('youtube-nocookie.com')) {
+      const parts = u.pathname.split('/').filter(Boolean);
+      const v = u.searchParams.get('v') || (['shorts', 'embed', 'live'].includes(parts[0]) ? parts[1] : '');
       if (v) return `https://www.youtube-nocookie.com/embed/${v}`;
     }
-    if (host === 'vimeo.com') {
-      const id = u.pathname.split('/').filter(Boolean).find((s) => /^\d+$/.test(s));
-      if (id) return `https://player.vimeo.com/video/${id}`;
+    if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+      // vimeo.com/123456789 · vimeo.com/123456789/abcdef(링크 공유용 비공개 주소)
+      // vimeo.com/channels/…/123456789 · player.vimeo.com/video/123456789?h=abcdef
+      const parts = u.pathname.split('/').filter(Boolean);
+      const i = parts.findIndex((s) => /^\d+$/.test(s));
+      if (i >= 0) {
+        const id = parts[i];
+        const hash = u.searchParams.get('h') || (parts[i + 1] && /^[0-9a-f]{6,}$/i.test(parts[i + 1]) ? parts[i + 1] : '');
+        const q = new URLSearchParams({ dnt: '1', title: '0', byline: '0', portrait: '0' });
+        if (hash) q.set('h', hash);
+        return `https://player.vimeo.com/video/${id}?${q.toString()}`;
+      }
     }
   } catch {
     /* 잘못된 주소 */
   }
   return null;
+}
+
+/** '영상 링크' 칸에 여러 개를 넣어도(줄바꿈·쉼표로 구분) 각각 처리 */
+function splitVideos(v?: string): string[] {
+  if (!v) return [];
+  if (/<iframe/i.test(v)) return (v.match(/<iframe[\s\S]*?<\/iframe>|<iframe[^>]*>/gi) ?? []).map(cleanUrl);
+  return v.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
 }
 
 function Track({ no, en, ko, children }: { no: string; en: string; ko: string; children: ReactNode }) {
@@ -86,7 +110,12 @@ export default function ProjectDetail() {
   const mainIdx = 0;
   const processStart = 1;
   const finalStart = 1 + p.processImages.length;
-  const embed = toEmbed(p.videoUrl);
+  // 영상 링크 칸 + 외부 링크 중 YouTube·Vimeo 주소는 화면 안에 영상으로 보여 줍니다
+  const videoItems = splitVideos(p.videoUrl).map((url) => ({ url, embed: toEmbed(url) }));
+  const linkVideos = p.links.map((l) => ({ ...l, embed: toEmbed(l.url) }));
+  const embeds = [...new Set([...videoItems, ...linkVideos].map((v) => v.embed).filter((e): e is string => !!e))];
+  const plainVideoLinks = videoItems.filter((v) => !v.embed);
+  const plainLinks = linkVideos.filter((l) => !l.embed);
   const catalog = `DIC-${pad2(workIndex >= 0 ? workIndex + 1 : 0)}${p.year ? `·${p.year.slice(-2)}` : ''}`;
 
   const credits: [string, ReactNode][] = (
@@ -142,30 +171,39 @@ export default function ProjectDetail() {
         )}
       </Track>,
     );
-  if (p.videoUrl || p.links.length)
+  if (embeds.length || plainVideoLinks.length || plainLinks.length)
     sections.push(
       <Track key="li" no={no()} en="Watch & Links" ko="영상 및 외부 링크">
-        {embed && (
-          <div className="video">
-            <iframe src={embed} title={`${p.title} 영상`} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+        {embeds.map((src, i) => (
+          <div className="video" key={src}>
+            <iframe
+              src={src}
+              title={embeds.length > 1 ? `${p.title} 영상 ${i + 1}` : `${p.title} 영상`}
+              loading="lazy"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
+        ))}
+        {(plainVideoLinks.length > 0 || plainLinks.length > 0) && (
+          <ul className="link-list">
+            {plainVideoLinks.map((v) => (
+              <li key={v.url}>
+                <a href={v.url} target="_blank" rel="noopener noreferrer">
+                  영상 보기 <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+            {plainLinks.map((l) => (
+              <li key={l.url}>
+                <a href={l.url} target="_blank" rel="noopener noreferrer">
+                  {l.label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         )}
-        <ul className="link-list">
-          {p.videoUrl && !embed && (
-            <li>
-              <a href={p.videoUrl} target="_blank" rel="noopener noreferrer">
-                영상 보기 <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-          )}
-          {p.links.map((l) => (
-            <li key={l.url}>
-              <a href={l.url} target="_blank" rel="noopener noreferrer">
-                {l.label} <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </Track>,
     );
   if (p.reflection) sections.push(<Track key="rf" no={no()} en="Liner Notes" ko="작업 후기 및 배운 점"><Text>{p.reflection}</Text></Track>);

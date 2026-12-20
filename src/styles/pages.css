@@ -1683,3 +1683,7 @@
   align-self: flex-start;
   margin-left: 0;
 }
+
+/* 영상이 여러 개일 때 간격 */
+.video + .video { margin-top: 18px; }
+.video + .link-list { margin-top: 22px; }
