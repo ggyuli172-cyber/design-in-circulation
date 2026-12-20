@@ -61,6 +61,40 @@ function markWide(e: { target: EventTarget }) {
   if (e.target instanceof HTMLImageElement) markWideImg(e.target);
 }
 
+/** 영상 비율(세로 영상 등)에 맞춰 프레임 크기를 정합니다 — Vimeo는 oEmbed로 실제 비율을 가져옴 */
+function VideoEmbed({ src, title }: { src: string; title: string }) {
+  const [ratio, setRatio] = useState<number | null>(null);
+  useEffect(() => {
+    const m = src.match(/player\.vimeo\.com\/video\/(\d+)/);
+    if (!m) return;
+    const h = new URL(src).searchParams.get('h');
+    const page = `https://vimeo.com/${m[1]}${h ? `/${h}` : ''}`;
+    let alive = true;
+    fetch(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(page)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d?.width && d?.height) setRatio(d.width / d.height);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [src]);
+  const portrait = ratio !== null && ratio < 1;
+  return (
+    <div className={`video${portrait ? ' video--portrait' : ''}`} style={ratio ? ({ aspectRatio: String(ratio) } as CSSProperties) : undefined}>
+      <iframe
+        src={src}
+        title={title}
+        loading="lazy"
+        allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+    </div>
+  );
+}
+
 function Track({ no, en, ko, children }: { no: string; en: string; ko: string; children: ReactNode }) {
   return (
     <section className="track">
@@ -190,16 +224,7 @@ export default function ProjectDetail() {
     sections.push(
       <Track key="li" no={no()} en="Watch & Links" ko="영상 및 외부 링크">
         {embeds.map((src, i) => (
-          <div className="video" key={src}>
-            <iframe
-              src={src}
-              title={embeds.length > 1 ? `${p.title} 영상 ${i + 1}` : `${p.title} 영상`}
-              loading="lazy"
-              allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-          </div>
+          <VideoEmbed key={src} src={src} title={embeds.length > 1 ? `${p.title} 영상 ${i + 1}` : `${p.title} 영상`} />
         ))}
         {(plainVideoLinks.length > 0 || plainLinks.length > 0) && (
           <ul className="link-list">

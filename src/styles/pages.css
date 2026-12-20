@@ -1696,3 +1696,12 @@
 /* 영상이 여러 개일 때 간격 */
 .video + .video { margin-top: 18px; }
 .video + .link-list { margin-top: 22px; }
+
+/* 세로 영상: 화면 높이에 맞춰 가운데 정렬 */
+.video--portrait {
+  height: min(80vh, 760px);
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+  background: transparent;
+}
