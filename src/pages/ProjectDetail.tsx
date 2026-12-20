@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useSiteData } from '../data/DataProvider';
 import type { ImageAsset, Project } from '../data/types';
@@ -52,6 +52,15 @@ function splitVideos(v?: string): string[] {
   return v.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
 }
 
+/** 가로로 긴 이미지(슬라이드·보드)는 갤러리에서 한 줄 전체를 쓰도록 표시 */
+function markWideImg(img: HTMLImageElement) {
+  if (!img.naturalWidth) return;
+  img.closest('.figure')?.classList.toggle('is-wide', img.naturalWidth / img.naturalHeight > 1.25);
+}
+function markWide(e: { target: EventTarget }) {
+  if (e.target instanceof HTMLImageElement) markWideImg(e.target);
+}
+
 function Track({ no, en, ko, children }: { no: string; en: string; ko: string; children: ReactNode }) {
   return (
     <section className="track">
@@ -90,6 +99,12 @@ export default function ProjectDetail() {
     return [project.mainImage ?? project.cover, ...project.processImages, ...project.finalImages].filter(Boolean) as ImageAsset[];
   }, [project]);
 
+  // 캐시에서 바로 뜬 이미지도 가로/세로 판단
+  useEffect(() => {
+    const t = window.setTimeout(() => document.querySelectorAll<HTMLImageElement>('.detail .gallery img').forEach(markWideImg), 60);
+    return () => window.clearTimeout(t);
+  }, [project?.id]);
+
   if (!project) {
     return (
       <div className="empty-state">
@@ -97,7 +112,7 @@ export default function ProjectDetail() {
         <p className="eyebrow">404 · RECORD NOT FOUND</p>
         <h1 className="display">이 작품을 찾을 수 없습니다.</h1>
         <p className="muted">비공개로 전환되었거나 주소가 바뀌었을 수 있습니다.</p>
-        <Link className="btn" to="/work">
+        <Link className="btn" to="/project">
           ← BACK TO COLLECTION
         </Link>
       </div>
@@ -146,7 +161,7 @@ export default function ProjectDetail() {
       <Track key="pr" no={no()} en="Process" ko="디자인 발전 과정">
         <Text>{p.process}</Text>
         {p.processImages.length > 0 && (
-          <div className="figure-row">
+          <div className="gallery" onLoadCapture={markWide}>
             {p.processImages.map((im, i) => (
               <button key={im.src + i} className="figure" onClick={() => setLb(processStart + i)} aria-label={`${im.alt ?? '과정 이미지'} 확대`}>
                 <SmartImage image={im} label={p.title} color={p.color} />
@@ -161,7 +176,7 @@ export default function ProjectDetail() {
       <Track key="fi" no={no()} en="Final" ko="최종 결과물">
         <Text>{p.outcome}</Text>
         {p.finalImages.length > 0 && (
-          <div className="gallery">
+          <div className="gallery" onLoadCapture={markWide}>
             {p.finalImages.map((im, i) => (
               <button key={im.src + i} className="figure" onClick={() => setLb(finalStart + i)} aria-label={`${im.alt ?? '결과물 이미지'} 확대`}>
                 <SmartImage image={im} label={p.title} color={p.color} />
@@ -212,7 +227,7 @@ export default function ProjectDetail() {
     <article className="detail" style={{ '--glow': p.color } as CSSProperties}>
       <div className="work__glow" aria-hidden="true" />
       <div className="detail__top">
-        <Link to="/work" className="back-link">
+        <Link to="/project" className="back-link">
           ← BACK TO COLLECTION
         </Link>
         <span className="mono muted">{catalog}</span>
@@ -255,7 +270,7 @@ export default function ProjectDetail() {
 
       <nav className="record-nav" aria-label="다른 작품">
         {prev ? (
-          <Link to={`/work/${encodeURIComponent(prev.id)}`} className="record-nav__item">
+          <Link to={`/project/${encodeURIComponent(prev.id)}`} className="record-nav__item">
             <span className="record-nav__thumb">
               <SmartImage image={prev.cover} label={prev.title} color={prev.color} alt="" />
             </span>
@@ -267,11 +282,11 @@ export default function ProjectDetail() {
         ) : (
           <span />
         )}
-        <Link to="/work" className="btn record-nav__back">
+        <Link to="/project" className="btn record-nav__back">
           BACK TO COLLECTION
         </Link>
         {next ? (
-          <Link to={`/work/${encodeURIComponent(next.id)}`} className="record-nav__item record-nav__item--next">
+          <Link to={`/project/${encodeURIComponent(next.id)}`} className="record-nav__item record-nav__item--next">
             <span>
               <span className="mono muted">NEXT RECORD →</span>
               <em className="record-nav__title">{next.title}</em>

@@ -4,7 +4,7 @@ import { useSiteData } from '../data/DataProvider';
 
 export const NAV_ITEMS = [
   { to: '/', label: 'HOME', end: true },
-  { to: '/work', label: 'WORK' },
+  { to: '/project', label: 'PROJECT' },
   { to: '/about', label: 'ABOUT' },
   { to: '/archive', label: 'ARCHIVE' },
   { to: '/contact', label: 'CONTACT' },

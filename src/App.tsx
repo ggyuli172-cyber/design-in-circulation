@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { ROUTER_MODE } from './config/site';
 import { DataProvider } from './data/DataProvider';
 import { TransitionProvider } from './components/TransitionLayer';
@@ -13,6 +13,11 @@ import About from './pages/About';
 import Archive from './pages/Archive';
 import Contact from './pages/Contact';
 
+function OldWorkRedirect() {
+  const { id } = useParams();
+  return <Navigate to={`/project/${id ?? ''}`} replace />;
+}
+
 /** 페이지가 바뀌면 맨 위로 (WORK는 자체적으로 위치를 복원) */
 function ScrollManager() {
   const { pathname } = useLocation();
@@ -20,7 +25,7 @@ function ScrollManager() {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   }, []);
   useEffect(() => {
-    if (pathname !== '/work') window.scrollTo(0, 0);
+    if (pathname !== '/project') window.scrollTo(0, 0);
   }, [pathname]);
   return null;
 }
@@ -50,8 +55,11 @@ export default function App() {
               <Route index element={<DataGate><Home /></DataGate>} />
             </Route>
             <Route element={<SiteLayout />}>
-              <Route path="work" element={<Work />} />
-              <Route path="work/:id" element={<ProjectDetail />} />
+              <Route path="project" element={<Work />} />
+              <Route path="project/:id" element={<ProjectDetail />} />
+              {/* 예전 주소(/work)로 들어와도 PROJECT로 이동 */}
+              <Route path="work" element={<Navigate to="/project" replace />} />
+              <Route path="work/:id" element={<OldWorkRedirect />} />
               <Route path="about" element={<About />} />
               <Route path="archive" element={<Archive />} />
               <Route path="contact" element={<Contact />} />

@@ -145,7 +145,7 @@ export default function Home() {
           </p>
         </div>
 
-        <MenuObject kind="work" to="/work" label="WORK" color={first?.color ?? '#E45C28'} vars={{ depth: 14, dur: 6.4, rot: -6, fx: -120, fy: -60, delay: 650, amp: 8 }}>
+        <MenuObject kind="work" to="/project" label="PROJECT" color={first?.color ?? '#E45C28'} vars={{ depth: 14, dur: 6.4, rot: -6, fx: -120, fy: -60, delay: 650, amp: 8 }}>
           <span className="hobj__shape sleeve">
             <span className="sleeve__disc"><Vinyl color={first?.color ?? '#E45C28'} /></span>
             <span className="sleeve__cover">
@@ -153,7 +153,7 @@ export default function Home() {
             </span>
           </span>
           <span className="hobj__caption">
-            <span className="hobj__label">WORK</span>
+            <span className="hobj__label">PROJECT</span>
             <span className="hobj__meta">{pad2(works.length)} RECORDS</span>
           </span>
         </MenuObject>

@@ -80,7 +80,7 @@ export default function Archive() {
                 {p.categories.join(' / ')} {p.year && `· ${p.year}`}
               </span>
               {p.display === 'BOTH' && (
-                <Link to={`/work/${encodeURIComponent(p.id)}`} className="lb-caption__link">
+                <Link to={`/project/${encodeURIComponent(p.id)}`} className="lb-caption__link">
                   VIEW PROJECT ↗
                 </Link>
               )}

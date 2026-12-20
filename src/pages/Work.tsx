@@ -33,7 +33,7 @@ export default function Work() {
   const current = works[safeIndex];
 
   usePageMeta(
-    current ? `Work — ${current.title} | ${profile?.siteTitle ?? 'Design in Circulation'}` : `Work | ${profile?.siteTitle ?? ''}`,
+    current ? `Project — ${current.title} | ${profile?.siteTitle ?? 'Design in Circulation'}` : `Project | ${profile?.siteTitle ?? ''}`,
     current?.summary,
   );
 
@@ -175,7 +175,7 @@ export default function Work() {
     }
     session.set(SHELF_KEY, String(shelfRef.current?.scrollLeft ?? 0));
     session.set(SCROLL_KEY, String(window.scrollY));
-    zoomTo(coverRef.current, `/work/${encodeURIComponent(p.id)}`, { image: p.cover?.src, color: p.color });
+    zoomTo(coverRef.current, `/project/${encodeURIComponent(p.id)}`, { image: p.cover?.src, color: p.color });
   };
 
   if (!current) {
